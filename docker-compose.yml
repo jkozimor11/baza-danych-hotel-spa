@@ -1,1 +1,15 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: hotel_spa_oracle
+    environment:
+      ORACLE_PASSWORD: password123
+      APP_USER: hotel_spa
+      APP_USER_PASSWORD: password123
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
 
+volumes:
+  oracle_data:
